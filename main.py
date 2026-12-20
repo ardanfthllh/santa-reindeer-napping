@@ -427,6 +427,8 @@ def main():
     rows = downsample(draw())
     path = os.path.join(output_dir(), "entry.png")
     size = write_png(path, rows)
+    if size <= 0:  # an empty PNG would be a silent no-entry; fail loudly
+        raise ValueError("entry.png came out empty")
     print(f"wrote {path} ({W}x{H}, {size} bytes)")
 
 
