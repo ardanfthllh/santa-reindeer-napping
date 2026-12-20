@@ -55,9 +55,11 @@ class Canvas:
 
     def __init__(self, w, h):
         self.w, self.h = w, h
+        self.dy = 0  # vertical offset, used to stand Santa in the sleigh
         self.rows = [bytearray(w * 3) for _ in range(h)]
 
     def _span(self, y, x0, x1, color):
+        y += self.dy
         if y < 0 or y >= self.h:
             return
         x0 = max(0, int(x0))
@@ -140,11 +142,9 @@ def draw():
         y = seed % 430 + 16
         r = 2.2 if seed % 5 else 3.6
         c.circle(s(x), s(y), s(r), STAR)
-    c.circle(s(892), s(118), s(62), MOON)
-    c.circle(s(868), s(100), s(13), (238, 224, 184))
-    c.circle(s(914), s(140), s(9), (238, 224, 184))
-    c.circle(s(892), s(118), s(74), (0, 0, 0))  # placeholder overwritten below
-    # redraw moon cleanly (halo first would need alpha; keep it simple)
+    # soft halo rings, then the moon itself
+    c.circle(s(892), s(118), s(86), (44, 54, 106))
+    c.circle(s(892), s(118), s(74), (64, 74, 128))
     c.circle(s(892), s(118), s(62), MOON)
     c.circle(s(868), s(100), s(13), (238, 224, 184))
     c.circle(s(914), s(140), s(9), (238, 224, 184))
@@ -169,8 +169,8 @@ def draw():
     c.ellipse(s(512), s(1090), s(760), s(380), SNOW)
     c.ellipse(s(180), s(1010), s(420), s(240), SNOW)
     c.ellipse(s(860), s(1030), s(430), s(250), SNOW)
-    for x, y, rx in ((240, 918, 150), (700, 946, 190), (480, 972, 220)):
-        c.ellipse(s(x), s(y), s(rx), s(16), SNOW_SHADE)
+    for x, y, rx in ((240, 918, 150), (700, 946, 190)):
+        c.ellipse(s(x), s(y), s(rx), s(10), (214, 228, 246))
 
     # soft contact shadows under the actors
     c.ellipse(s(408), s(824), s(300), s(34), SNOW_SHADE)
@@ -207,8 +207,11 @@ def draw():
     c.circle(s(780), s(478), s(12), RED)
     c.circle(s(814), s(478), s(12), RED)
 
-    # --- Santa, standing by the sleigh, watch out, foot tapping -------
-    sx = 612  # Santa stands between reindeer and sleigh, facing left
+    # --- Santa, standing in the sleigh, watch out, foot tapping -------
+    # Drawn with a vertical offset so he towers over the reindeer,
+    # fully visible against the sky instead of hidden behind the haunch.
+    c.dy = s(-178)
+    sx = 652  # Santa stands in the front of the sleigh, facing left
     # boots and legs (one foot raised mid-tap)
     c.line(s(sx + 6), s(724), s(sx + 2), s(800), s(30), RED_DARK)
     c.line(s(sx + 44), s(724), s(sx + 66), s(776), s(30), RED_DARK)
@@ -227,12 +230,12 @@ def draw():
     # arm holding the pocket watch out toward the reindeer
     c.line(s(sx - 30), s(596), s(sx - 92), s(648), s(34), RED)
     c.circle(s(sx - 98), s(654), s(17), SKIN)
-    c.curve([(s(sx - 98), s(664)), (s(sx - 112), s(694)),
-             (s(sx - 104), s(716))], s(5), GOLD_DARK)
-    c.circle(s(sx - 102), s(736), s(27), GOLD)
-    c.circle(s(sx - 102), s(736), s(20), WHITE)
-    c.line(s(sx - 102), s(736), s(sx - 102), s(722), s(5), INK)
-    c.line(s(sx - 102), s(736), s(sx - 90), s(744), s(5), INK)
+    c.curve([(s(sx - 98), s(664)), (s(sx - 114), s(682)),
+             (s(sx - 104), s(694))], s(5), GOLD_DARK)
+    c.circle(s(sx - 102), s(714), s(27), GOLD)
+    c.circle(s(sx - 102), s(714), s(20), WHITE)
+    c.line(s(sx - 102), s(714), s(sx - 102), s(700), s(5), INK)
+    c.line(s(sx - 102), s(714), s(sx - 90), s(722), s(5), INK)
     # other arm akimbo
     c.line(s(sx + 66), s(596), s(sx + 112), s(656), s(34), RED)
     c.line(s(sx + 112), s(656), s(sx + 76), s(690), s(30), RED)
@@ -248,6 +251,7 @@ def draw():
                (s(sx + 96), s(412)), (s(sx + 40), s(428))], RED)
     c.rect(s(sx - 38), s(464), s(sx + 76), s(492), WHITE)
     c.circle(s(sx + 100), s(410), s(19), WHITE)
+    c.dy = 0
 
     # --- the reindeer, fast asleep (centre-left, the star) -----------
     # gift used as a pillow, under the head
@@ -259,12 +263,12 @@ def draw():
     c.circle(s(208), s(700), s(15), GOLD)
 
     # tail, body, cream belly
-    c.ellipse(s(640), s(640), s(42), s(30), CREAM)
-    c.ellipse(s(428), s(668), s(248), s(138), FUR)
-    c.ellipse(s(420), s(716), s(196), s(92), CREAM)
-    c.ellipse(s(560), s(620), s(120), s(96), FUR)   # haunch
-    c.arc(s(560), s(640), s(88), math.radians(300), math.radians(80),
-          s(7), FUR_DARK)
+    c.ellipse(s(612), s(646), s(40), s(28), CREAM)
+    c.ellipse(s(415), s(675), s(235), s(132), FUR)
+    c.ellipse(s(408), s(720), s(188), s(88), CREAM)
+    c.ellipse(s(535), s(632), s(108), s(90), FUR)   # haunch
+    c.arc(s(535), s(645), s(70), math.radians(315), math.radians(65),
+          s(6), FUR_DARK)
 
     # folded legs with dark hooves, one foreleg flopped over the clock
     c.line(s(300), s(776), s(452), s(792), s(44), FUR_DARK)
@@ -272,14 +276,14 @@ def draw():
     c.line(s(520), s(788), s(648), s(800), s(46), FUR)
     c.ellipse(s(664), s(800), s(31), s(20), INK)
     c.line(s(332), s(742), s(268), s(806), s(40), FUR)
-    # alarm clock snoozed under that hoof
-    c.circle(s(238), s(822), s(38), RED)
-    c.circle(s(238), s(822), s(30), WHITE)
-    c.circle(s(206), s(790), s(14), GOLD)
-    c.circle(s(270), s(790), s(14), GOLD)
-    c.line(s(238), s(822), s(238), s(802), s(6), INK)
-    c.line(s(238), s(822), s(254), s(830), s(6), INK)
-    c.ellipse(s(256), s(812), s(30), s(19), INK)    # hoof on top of it
+    # alarm clock snoozed under that hoof, clear of the gift pillow
+    c.circle(s(292), s(834), s(38), RED)
+    c.circle(s(292), s(834), s(30), WHITE)
+    c.circle(s(260), s(802), s(14), GOLD)
+    c.circle(s(324), s(802), s(14), GOLD)
+    c.line(s(292), s(834), s(292), s(814), s(6), INK)
+    c.line(s(292), s(834), s(308), s(842), s(6), INK)
+    c.ellipse(s(310), s(824), s(30), s(19), INK)    # hoof on top of it
 
     # neck flowing down to the pillowed head
     c.polygon([(s(300), s(580)), (s(392), s(640)), (s(330), s(748)),
@@ -322,10 +326,10 @@ def draw():
         c.line(s(238 + dx), s(672), s(232 + dx), s(688), s(6), INK)
     c.circle(s(196), s(682), s(17), (238, 166, 150))  # warm cheek
     # Santa hat slipped down over one side of the head
-    c.polygon([(s(268), s(606)), (s(356), s(632)), (s(404), s(560)),
-               (s(330), s(566))], RED)
-    c.line(s(268), s(606), s(356), s(632), s(24), WHITE)
-    c.circle(s(408), s(556), s(21), WHITE)
+    c.polygon([(s(250), s(592)), (s(338), s(616)), (s(392), s(532)),
+               (s(312), s(548))], RED)
+    c.line(s(250), s(592), s(338), s(616), s(24), WHITE)
+    c.circle(s(396), s(528), s(21), WHITE)
 
     # --- harness: half on ----------------------------------------------
     # chest strap buckled, with bells

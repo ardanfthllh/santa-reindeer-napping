@@ -13,7 +13,7 @@ up fast asleep in the snow, head pillowed on a wrapped gift, one hoof
 flopped over a snoozed alarm clock. The chest strap is buckled and
 belled, but the belly strap hangs open with its buckle dragging in
 the snow and one rein never got attached. Behind him the loaded
-sleigh waits while Santa stands by it, pocket watch out, foot tapping.
+sleigh waits while Santa stands in it, pocket watch out, foot tapping.
 Sleep bubbles rise from the famous red nose; there is not one written
 word in the picture.
 
